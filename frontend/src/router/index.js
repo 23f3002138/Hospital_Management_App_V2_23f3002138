@@ -19,7 +19,7 @@ const ExportHistory = () => import('../views/patient/ExportHistory.vue')
 const PatientProfile = () => import('../views/patient/Profile.vue')
 
 const routes = [
-  { path: '/', component: Landing, meta: { requiresGuest: true } },
+  { path: '/', component: Landing },
   {
     path: '/login',
     component: Login,

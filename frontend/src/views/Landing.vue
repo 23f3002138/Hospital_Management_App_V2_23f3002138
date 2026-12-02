@@ -30,6 +30,10 @@
             <p class="small text-muted mt-3 mb-0">
               One click signs you in to a demo account. Demo data resets from time to time.
             </p>
+            <p v-if="isAuthenticated && user" class="small mt-2 mb-0">
+              Signed in as <strong>{{ user.username }}</strong> ({{ user.role }}) ·
+              <router-link to="/dashboard">continue to your dashboard</router-link>
+            </p>
             <div v-if="error" class="alert alert-danger mt-3 py-2 small">{{ error }}</div>
           </div>
 
@@ -95,10 +99,13 @@
 </template>
 
 <script>
-import { mapActions } from 'vuex'
+import { mapActions, mapState } from 'vuex'
 
 export default {
   name: 'Landing',
+  computed: {
+    ...mapState(['isAuthenticated', 'user']),
+  },
   data() {
     return {
       loadingRole: '',
