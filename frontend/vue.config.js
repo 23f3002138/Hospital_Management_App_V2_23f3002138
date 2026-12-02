@@ -28,7 +28,7 @@ module.exports = defineConfig({
   },
   
   
-  publicPath: process.env.NODE_ENV === 'production' ? '/hospital-management/' : '/',
+  publicPath: process.env.VUE_APP_PUBLIC_PATH || '/',
   
   
   configureWebpack: {

@@ -1,8 +1,8 @@
 import axios from 'axios'
 
-const API_BASE = process.env.NODE_ENV === 'production'
-  ? 'http://localhost:5000/api'
-  : '/api'
+// Same-origin API: the dev server proxies /api to Flask, and in production
+// (Vercel) /api is served by the Flask function. Override with VUE_APP_API_BASE.
+const API_BASE = process.env.VUE_APP_API_BASE || '/api'
 
 const axiosInstance = axios.create({
   baseURL: API_BASE,

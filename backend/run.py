@@ -17,6 +17,14 @@ app = Flask(__name__)
 from config import Config
 app.config.from_object(Config)
 
+# Hosted demo (Vercel, or HMS_DEMO=1 locally): no Redis or Celery worker, and the
+# filesystem is read-only except /tmp, so the SQLite demo database lives there
+# and background jobs run inline.
+DEMO = bool(os.getenv('VERCEL') or os.getenv('HMS_DEMO'))
+if DEMO:
+    demo_db = os.getenv('HMS_DEMO_DB', '/tmp/hospital_demo.db')
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + demo_db
+
 
 from app.models import db, bcrypt
 
@@ -50,7 +58,12 @@ app.register_blueprint(patient_bp, url_prefix='/api/patient')
 from app.tasks import init_celery
 celery = init_celery(app)
 
-app.config['CELERY'] = celery
+app.config['CELERY'] = None if DEMO else celery
+
+if DEMO and not os.path.exists(demo_db):
+    from app.demo_seed import seed_demo
+    with app.app_context():
+        seed_demo()
 
 def create_initial_data():
     """Create initial admin user and departments"""

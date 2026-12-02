@@ -1,0 +1,6 @@
+backend/instance/
+backend/.env
+backend/dump.rdb
+**/__pycache__/
+frontend/node_modules/
+MAD_2_REPORT_FINAL.pdf

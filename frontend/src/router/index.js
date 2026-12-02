@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import store from '../store'
 
+const Landing = () => import('../views/Landing.vue')
 const Login = () => import('../views/Login.vue')
 const Register = () => import('../views/Register.vue')
 const Dashboard = () => import('../views/Dashboard.vue')
@@ -18,7 +19,7 @@ const ExportHistory = () => import('../views/patient/ExportHistory.vue')
 const PatientProfile = () => import('../views/patient/Profile.vue')
 
 const routes = [
-  { path: '/', redirect: '/dashboard' },
+  { path: '/', component: Landing, meta: { requiresGuest: true } },
   {
     path: '/login',
     component: Login,
